@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button"
+import { AppRoutes } from "./AppRoutes";
 
-function App() {
-  return <Button>Click me</Button>
-}
+export const App = () => {
+  return <AppRoutes />;
+};
