@@ -5,6 +5,7 @@ import { ActivityBar } from "./parts/ActivityBar";
 import { LeftSidebar } from "./parts/LeftSidebar";
 import { RightSidebar } from "./parts/RightSidebar";
 import { Footer } from "./parts/Footer";
+import { ResizeHandle } from "./parts/ResizeHandle";
 import { PanelBottom, PanelLeft, PanelRight, Sidebar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -15,7 +16,7 @@ export const ResizableLayout: React.FC<React.PropsWithChildren<{ main?: React.Re
   return (
     <div className="relative flex h-screen w-full flex-col bg-background text-foreground">
       {/* Top row */}
-      <div className="flex min-h-0 flex-1 overflow-hidden">
+      <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* Activity Bar */}
         <ActivityBar />
 
@@ -33,6 +34,40 @@ export const ResizableLayout: React.FC<React.PropsWithChildren<{ main?: React.Re
 
         {/* Right Sidebar */}
         <RightSidebar />
+        
+        {(!layoutStore.showActivity || layoutStore.activityWidth === 0) && (
+          <ResizeHandle
+            orientation="vertical"
+            getSize={() => layoutStore.activityWidth}
+            onResize={(size) => layoutStore.setSize("activity", size)}
+            onDoubleClick={() => layoutStore.setSize("activity", 100)}
+            className="absolute left-0 top-0 h-full"
+            style={{ width: 8 }}
+          />
+        )}
+        
+        {(!layoutStore.showLeft || layoutStore.leftWidth === 0) && (
+          <ResizeHandle
+            orientation="vertical"
+            getSize={() => layoutStore.leftWidth}
+            onResize={(size) => layoutStore.setSize("left", size)}
+            onDoubleClick={() => layoutStore.resetSize("left")}
+            className="absolute top-0 h-full"
+            style={{ left: layoutStore.showActivity && layoutStore.activityWidth > 0 ? layoutStore.activityWidth : 0, width: 8 }}
+          />
+        )}
+        
+        {(!layoutStore.showRight || layoutStore.rightWidth === 0) && (
+          <ResizeHandle
+            orientation="vertical"
+            invert
+            getSize={() => layoutStore.rightWidth}
+            onResize={(size) => layoutStore.setSize("right", size)}
+            onDoubleClick={() => layoutStore.resetSize("right")}
+            className="absolute right-0 top-0 h-full"
+            style={{ width: 8 }}
+          />
+        )}
       </div>
 
       {/* Footer */}
@@ -88,6 +123,18 @@ export const ResizableLayout: React.FC<React.PropsWithChildren<{ main?: React.Re
         >
           <PanelBottom size={14} /> Show Footer
         </Button>
+      )}
+      
+      {(!layoutStore.showFooter || layoutStore.footerHeight === 0) && (
+        <ResizeHandle
+          orientation="horizontal"
+          invert
+          getSize={() => layoutStore.footerHeight}
+          onResize={(size) => layoutStore.setSize("footer", size)}
+          onDoubleClick={() => layoutStore.resetSize("footer")}
+          className="absolute left-0 w-full"
+          style={{ bottom: 0, height: 8 }}
+        />
       )}
     </div>
   );

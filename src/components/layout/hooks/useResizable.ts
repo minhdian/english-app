@@ -8,7 +8,13 @@ export type UseResizableParams = {
   onEnd?: () => void;
 };
 
-export function useResizable({ orientation, invert, getSize, onChange, onEnd }: UseResizableParams) {
+export function useResizable({
+  orientation,
+  invert,
+  getSize,
+  onChange,
+  onEnd,
+}: UseResizableParams) {
   const onMouseDown = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
@@ -17,7 +23,9 @@ export function useResizable({ orientation, invert, getSize, onChange, onEnd }: 
       const startY = e.clientY;
       const startSize = getSize();
 
-      const cursor = orientation === "vertical" ? "col-resize" : "row-resize";
+      // vertical orientation = resize width → ew-resize cursor
+      // horizontal orientation = resize height → ns-resize cursor
+      const cursor = orientation === "vertical" ? "ew-resize" : "ns-resize";
       const prevCursor = document.body.style.cursor;
       const prevUserSelect = (document.body.style as any).userSelect;
       document.body.style.cursor = cursor;
